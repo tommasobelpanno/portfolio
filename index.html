@@ -1,0 +1,566 @@
+<!doctype html>
+<html lang="it">
+    <head>
+        <meta charset="utf-8" />
+        <meta name="viewport" content="width=device-width,initial-scale=1" />
+        <title>Portfolio - Tommaso Belpanno</title>
+        <meta
+            name="description"
+            content="Portfolio di Tommaso Belpanno — progetti Python, bot Telegram, Arduino, console fantasy, e altro."
+        />
+        <style>
+            :root {
+                --bg: #0f1720;
+                --card: #0b1220;
+                --muted: #9aa4b2;
+                --accent: #7dd3fc;
+            }
+            * {
+                box-sizing: border-box;
+                font-family:
+                    Inter,
+                    Segoe UI,
+                    system-ui,
+                    Arial;
+            }
+            body {
+                margin: 0;
+                background: linear-gradient(180deg, #071122 0%, var(--bg) 100%);
+                color: #e6eef6;
+            }
+            header {
+                padding: 32px;
+                text-align: center;
+            }
+            h1 {
+                margin: 0 0 8px;
+                font-size: 28px;
+            }
+            p.lead {
+                color: var(--muted);
+                margin: 0;
+            }
+            .grid {
+                display: grid;
+                grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+                gap: 20px;
+                padding: 28px;
+                max-width: 1100px;
+                margin: 0 auto;
+            }
+            .card {
+                background: linear-gradient(
+                    180deg,
+                    rgba(255, 255, 255, 0.02),
+                    rgba(255, 255, 255, 0.01)
+                );
+                border-radius: 12px;
+                padding: 16px;
+                box-shadow: 0 6px 20px rgba(2, 6, 23, 0.6);
+            }
+            .thumb {
+                width: 100%;
+                height: 180px;
+                object-fit: cover;
+                border-radius: 8px;
+                cursor: pointer;
+                display: block;
+            }
+            .meta {
+                display: flex;
+                justify-content: space-between;
+                align-items: center;
+                margin-top: 12px;
+            }
+            .tags {
+                font-size: 13px;
+                color: var(--muted);
+            }
+            .btn {
+                background: transparent;
+                border: 1px solid rgba(125, 211, 252, 0.15);
+                padding: 8px 12px;
+                border-radius: 8px;
+                color: var(--accent);
+                text-decoration: none;
+                cursor: pointer;
+            }
+            footer {
+                color: var(--muted);
+                text-align: center;
+                padding: 24px;
+            }
+            .desc {
+                color: var(--muted);
+                margin-top: 8px;
+                font-size: 14px;
+            }
+
+            /* Lightbox / Modal styles */
+            .overlay,
+            .detail-modal {
+                position: fixed;
+                inset: 0;
+                display: none;
+                align-items: center;
+                justify-content: center;
+                background: rgba(2, 6, 23, 0.75);
+                z-index: 2000;
+                padding: 24px;
+            }
+            .overlay.show,
+            .detail-modal.show {
+                display: flex;
+            }
+            .lightbox-content {
+                max-width: 1200px;
+                width: 100%;
+                max-height: 90vh;
+                background: transparent;
+                display: flex;
+                flex-direction: column;
+                gap: 12px;
+                align-items: center;
+            }
+            .lightbox-media {
+                max-width: 100%;
+                max-height: 80vh;
+                border-radius: 8px;
+                box-shadow: 0 10px 40px rgba(0, 0, 0, 0.6);
+            }
+            .lightbox-controls {
+                display: flex;
+                gap: 10px;
+                align-items: center;
+            }
+            .close-btn {
+                background: transparent;
+                border: 1px solid rgba(255, 255, 255, 0.08);
+                color: #fff;
+                padding: 8px 10px;
+                border-radius: 8px;
+                cursor: pointer;
+            }
+
+            /* Detail modal card */
+            .detail-card {
+                background: linear-gradient(180deg, #071122, #081426);
+                border-radius: 12px;
+                padding: 20px;
+                max-width: 900px;
+                width: 100%;
+                max-height: 90vh;
+                overflow: auto;
+                color: #e6eef6;
+                box-shadow: 0 10px 40px rgba(2, 6, 23, 0.7);
+            }
+            .detail-grid {
+                display: grid;
+                grid-template-columns: 1fr 1fr;
+                gap: 16px;
+            }
+            @media (max-width: 740px) {
+                .detail-grid {
+                    grid-template-columns: 1fr;
+                }
+                .thumb {
+                    height: 220px;
+                }
+            }
+            .detail-title {
+                font-size: 20px;
+                margin: 0 0 6px;
+            }
+            .detail-text {
+                color: var(--muted);
+                line-height: 1.5;
+            }
+            .meta-row {
+                display: flex;
+                gap: 8px;
+                align-items: center;
+                margin-top: 10px;
+            }
+            .pill {
+                background: rgba(125, 211, 252, 0.08);
+                padding: 6px 8px;
+                border-radius: 999px;
+                color: var(--accent);
+                font-size: 13px;
+            }
+        </style>
+    </head>
+    <body>
+        <header>
+            <h1>Tommaso Belpanno — Developer</h1>
+            <p class="lead">
+                Portfolio: Python, bot Telegram, Arduino, progetti creativi
+            </p>
+        </header>
+
+        <main class="grid">
+            <!-- Pyita -->
+            <article
+                class="card"
+                data-project="pyita"
+                data-title="Pyita (Python in italiano)"
+                data-type="image"
+                data-src="images/pyita.png"
+                data-detail="Pyita è una raccolta di risorse in italiano per imparare Python: esempi, piccoli esercizi guidati e tool di utilità pensati per principianti. Include script di esempio, esercizi commentati e note pratiche per usare pip, virtualenv e testing."
+            >
+                <img
+                    class="thumb"
+                    src="images/pyita.png"
+                    alt="Screenshot Pyita"
+                />
+                <h3>Pyita (Python in italiano)</h3>
+                <p class="desc">
+                    Libreria/risorse per imparare Python in italiano — esempi,
+                    tutorial e piccoli tool utili per principianti.
+                </p>
+                <div class="meta">
+                    <span class="tags">Python • Tutorial</span>
+                    <button class="btn details-btn">Dettagli</button>
+                </div>
+            </article>
+
+            <!-- Melody Spark -->
+            <article
+                class="card"
+                data-project="melody"
+                data-title="Melody Spark"
+                data-type="image"
+                data-src="images/melody.png"
+                data-detail="Melody Spark aiuta a generare idee melodiche: analizzi input testuali o parametri (scala, mood, lunghezza) e suggerisce pattern utilizzabili. Ha strumenti per esportare MIDI e parametri di synth."
+            >
+                <img
+                    class="thumb"
+                    src="images/melody.png"
+                    alt="Screenshot Melody Spark"
+                />
+                <h3>Melody Spark</h3>
+                <p class="desc">
+                    Tool che aiuta a generare o suggerire melodie — input
+                    testuale o parametri musicali.
+                </p>
+                <div class="meta">
+                    <span class="tags">Python • Audio • Generazione</span>
+                    <button class="btn details-btn">Dettagli</button>
+                </div>
+            </article>
+
+            <!-- Pigeontosh (video .mov, LUA) -->
+            <article
+                class="card"
+                data-project="pigeontosh"
+                data-title="Pigeontosh (LUA)"
+                data-type="video"
+                data-src="media/pigeontosh.mov"
+                data-detail="Pigeontosh è una fantasy console con estetica Macintosh: runtime scritto in Lua che gestisce sprite, tilemap e input. Contiene demo di giochi, editor di livelli e strumenti grafici ispirati ai vecchi sistemi."
+            >
+                <video
+                    class="thumb"
+                    src="media/pigeontosh.mov"
+                    alt="Anteprima Pigeontosh"
+                    muted
+                    playsinline
+                    preload="metadata"
+                ></video>
+                <h3>Pigeontosh</h3>
+                <p class="desc">
+                    Fantasy console ispirata alla grafica Macintosh — demo
+                    grafica e piccoli giochi.
+                </p>
+                <div class="meta">
+                    <span class="tags">LUA • Grafica • Retro</span>
+                    <button class="btn details-btn">Dettagli</button>
+                </div>
+            </article>
+
+            <!-- CatFacts (bot tg) - scritto in C -->
+            <article
+                class="card"
+                data-project="catfacts"
+                data-title="CatFacts — bot Telegram (C)"
+                data-type="image"
+                data-src="images/catfacts.jpg"
+                data-detail="CatFacts è un bot Telegram scritto in C (utilizza librerie C per HTTP e parsing), progettato per servire curiosità sui gatti, gestire comandi e rispondere velocemente con payload leggeri."
+            >
+                <img
+                    class="thumb"
+                    src="images/catfacts.jpg"
+                    alt="Screenshot CatFacts bot"
+                />
+                <h3>CatFacts — bot Telegram</h3>
+                <p class="desc">
+                    Bot Telegram che invia curiosità sui gatti, comandi e API
+                    per integrazione.
+                </p>
+                <div class="meta">
+                    <span class="tags">C • Telegram Bot</span>
+                    <button class="btn details-btn">Dettagli</button>
+                </div>
+            </article>
+
+            <!-- Diary of ideas -->
+            <article
+                class="card"
+                data-project="diary"
+                data-title="Diary of Ideas"
+                data-type="image"
+                data-src="images/diary.png"
+                data-detail="Diary of Ideas è un sito per raccogliere note e prototipi: tag, ricerca, salvataggio rapido e visualizzazione in cards. Pensato per iterare rapidamente sulle idee."
+            >
+                <img
+                    class="thumb"
+                    src="images/diary.png"
+                    alt="Screenshot Diary of ideas"
+                />
+                <h3>Diary of Ideas</h3>
+                <p class="desc">
+                    Sito semplice per raccogliere idee, note e prototipi — con
+                    tag e ricerca.
+                </p>
+                <div class="meta">
+                    <span class="tags">Web • CMS • UX</span>
+                    <button class="btn details-btn">Dettagli</button>
+                </div>
+            </article>
+
+            <!-- WiFi Arduino (video .mov) -->
+            <article
+                class="card"
+                data-project="wifi_arduino"
+                data-title="WiFi Arduino"
+                data-type="video"
+                data-src="media/arduino.MOV"
+                data-detail="WiFi Arduino sincronizza messaggi inviati via sito o bot Telegram e li mostra su un Arduino con display/LED. Stack: ESP/Arduino, endpoint HTTP, semplice protocollo JSON per mostrare testo e status."
+            >
+                <video
+                    class="thumb"
+                    src="media/arduino.MOV"
+                    alt="Anteprima WiFi Arduino"
+                    muted
+                    playsinline
+                    preload="metadata"
+                ></video>
+                <h3>WiFi Arduino</h3>
+                <p class="desc">
+                    Sistema dove messaggi inviati via sito o bot Telegram
+                    appaiono su un Arduino con display o LED.
+                </p>
+                <div class="meta">
+                    <span class="tags">Arduino • IoT • Telegram</span>
+                    <button class="btn details-btn">Dettagli</button>
+                </div>
+            </article>
+        </main>
+
+        <footer>
+            <p>
+                Contatti:
+                <a href="mailto:tommasobelpanno4@email"
+                    >tommasobelpanno4@email</a
+                >
+                • GitHub: <a href="#">@tommasobelpano</a>
+            </p>
+        </footer>
+
+        <!-- Lightbox overlay (image/video) -->
+        <div id="lightbox" class="overlay" aria-hidden="true">
+            <div
+                class="lightbox-content"
+                role="dialog"
+                aria-modal="true"
+                aria-label="Preview"
+            >
+                <div id="media-wrap"></div>
+                <div class="lightbox-controls">
+                    <button id="lb-close" class="close-btn">Chiudi</button>
+                    <button
+                        id="lb-playpause"
+                        class="close-btn"
+                        style="display: none"
+                    >
+                        Play/Pausa
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Detail modal -->
+        <div id="detail" class="detail-modal" aria-hidden="true">
+            <div
+                class="detail-card"
+                role="dialog"
+                aria-modal="true"
+                aria-label="Dettagli progetto"
+            >
+                <div
+                    style="
+                        display: flex;
+                        justify-content: space-between;
+                        align-items: center;
+                    "
+                >
+                    <h2 id="detail-title" class="detail-title"></h2>
+                    <button id="detail-close" class="close-btn">Chiudi</button>
+                </div>
+                <div class="detail-grid" id="detail-body">
+                    <!-- left: media, right: text -->
+                    <div id="detail-media"></div>
+                    <div>
+                        <p id="detail-text" class="detail-text"></p>
+                        <div class="meta-row">
+                            <span id="detail-tags" class="pill"></span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <script>
+            // Utility: build media node (image or video) from dataset
+            function createMediaNode(type, src, alt = "") {
+                if (type === "video") {
+                    const v = document.createElement("video");
+                    v.src = src;
+                    v.className = "lightbox-media";
+                    v.controls = true;
+                    v.autoplay = true;
+                    v.playsInline = true;
+                    return v;
+                } else {
+                    const img = document.createElement("img");
+                    img.src = src;
+                    img.alt = alt;
+                    img.className = "lightbox-media";
+                    return img;
+                }
+            }
+
+            // Lightbox logic
+            const lightbox = document.getElementById("lightbox");
+            const mediaWrap = document.getElementById("media-wrap");
+            const lbClose = document.getElementById("lb-close");
+            const lbPlayPause = document.getElementById("lb-playpause");
+
+            function openLightbox(type, src, alt) {
+                mediaWrap.innerHTML = "";
+                const node = createMediaNode(type, src, alt);
+                mediaWrap.appendChild(node);
+                lightbox.classList.add("show");
+                lightbox.setAttribute("aria-hidden", "false");
+                // show play/pause only for video
+                if (type === "video")
+                    lbPlayPause.style.display = "inline-block";
+                else lbPlayPause.style.display = "none";
+                // store reference
+                lightbox.currentMedia = node;
+            }
+            function closeLightbox() {
+                if (
+                    lightbox.currentMedia &&
+                    lightbox.currentMedia.tagName === "VIDEO"
+                ) {
+                    try {
+                        lightbox.currentMedia.pause();
+                    } catch (e) {}
+                }
+                mediaWrap.innerHTML = "";
+                lightbox.classList.remove("show");
+                lightbox.setAttribute("aria-hidden", "true");
+            }
+            lbClose.addEventListener("click", closeLightbox);
+            lbPlayPause.addEventListener("click", () => {
+                const m = lightbox.currentMedia;
+                if (!m) return;
+                if (m.paused) m.play();
+                else m.pause();
+            });
+            lightbox.addEventListener("click", (e) => {
+                if (e.target === lightbox) closeLightbox();
+            });
+
+            // Detail modal logic
+            const detail = document.getElementById("detail");
+            const detailTitle = document.getElementById("detail-title");
+            const detailText = document.getElementById("detail-text");
+            const detailMedia = document.getElementById("detail-media");
+            const detailTags = document.getElementById("detail-tags");
+            const detailClose = document.getElementById("detail-close");
+
+            function openDetail(card) {
+                const title = card.dataset.title || "";
+                const type = card.dataset.type || "image";
+                const src = card.dataset.src || "";
+                const detailTxt = card.dataset.detail || "";
+                const tags = card.querySelector(".tags")
+                    ? card.querySelector(".tags").textContent
+                    : "";
+
+                detailTitle.textContent = title;
+                detailText.textContent = detailTxt;
+                detailTags.textContent = tags;
+                detailMedia.innerHTML = "";
+                detailMedia.appendChild(createMediaNode(type, src, title));
+                detail.classList.add("show");
+                detail.setAttribute("aria-hidden", "false");
+            }
+            function closeDetail() {
+                // pause video if present
+                const v = detailMedia.querySelector("video");
+                if (v)
+                    try {
+                        v.pause();
+                    } catch (e) {}
+                detail.classList.remove("show");
+                detail.setAttribute("aria-hidden", "true");
+                detailMedia.innerHTML = "";
+            }
+            detailClose.addEventListener("click", closeDetail);
+            detail.addEventListener("click", (e) => {
+                if (e.target === detail) closeDetail();
+            });
+
+            // Attach events: clicking thumb opens lightbox, clicking details opens detail modal
+            document.querySelectorAll(".card").forEach((card) => {
+                const thumb = card.querySelector(".thumb");
+                const detailsBtn = card.querySelector(".details-btn");
+
+                thumb.addEventListener("click", () => {
+                    const type = card.dataset.type || "image";
+                    const src =
+                        card.dataset.src ||
+                        (thumb.tagName === "IMG"
+                            ? thumb.src
+                            : thumb.currentSrc || thumb.src);
+                    openLightbox(type, src, card.dataset.title || "");
+                });
+
+                detailsBtn.addEventListener("click", (e) => {
+                    openDetail(card);
+                });
+            });
+
+            // Autoplay previews on hover for video thumbnails (muted)
+            document.querySelectorAll("video.thumb").forEach((v) => {
+                v.addEventListener("mouseenter", () => {
+                    v.play().catch(() => {});
+                });
+                v.addEventListener("mouseleave", () => {
+                    v.pause();
+                    v.currentTime = 0;
+                });
+            });
+
+            // Accessibility: Esc closes modals
+            document.addEventListener("keydown", (e) => {
+                if (e.key === "Escape") {
+                    closeLightbox();
+                    closeDetail();
+                }
+            });
+        </script>
+    </body>
+</html>
